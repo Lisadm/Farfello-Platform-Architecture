@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "selection": "build-time-only",
+  "profiles": ["operations", "support"],
+  "rules": [
+    "exactly one profile runtime is included in an artifact",
+    "request data never selects a profile",
+    "profiles contain capabilities and navigation, not secrets or infrastructure",
+    "persistence, credentials, queues and rollback targets remain profile-specific"
+  ],
+  "artifactModel": {
+    "oneCodebase": true,
+    "oneNeutralHost": true,
+    "independentArtifacts": true,
+    "independentDatabases": true,
+    "independentReleaseLifecycles": true
+  }
+}
+

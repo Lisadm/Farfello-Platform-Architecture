@@ -1,0 +1,15 @@
+{
+  "name": "farfello-platform-architecture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/profile-isolation.test.ts tests/safety-gate.test.ts tests/state-machine.test.ts tests/release-lifecycle.test.ts tests/verification-cache.test.ts",
+    "demo": "node src/demo.ts",
+    "check": "npm test && npm run demo"
+  }
+}
+

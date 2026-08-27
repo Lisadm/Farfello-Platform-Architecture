@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "sourceGuard": ["clean worktree", "exact source hash", "exclusive lock", "current production parent"],
+  "candidate": ["immutable release", "manifest before extraction", "health before activation"],
+  "activation": ["profile-specific current and previous pointers", "exact-release post-check", "rollback on failure"],
+  "retention": ["protect active release", "protect previous release", "protect worker release"]
+}
+
