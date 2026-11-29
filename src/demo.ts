@@ -1,6 +1,7 @@
 import { combineClassifierDecisions } from './classifier-safety.ts';
 import type { ClassificationDecision } from './contracts.ts';
 import { buildArtifactPlan } from './profiles.ts';
+import { DemoRegistry, resolveDraft } from './registry-drafts.ts';
 import { GuardedReleaseController } from './release-lifecycle.ts';
 import { claimJob, completeJob, createJob } from './state-machine.ts';
 
@@ -35,3 +36,13 @@ const result = releases.deploy(
 );
 console.log(`release=${result.status} active=${result.activeReleaseId}`);
 
+
+const registry = new DemoRegistry('Review scheduled');
+const openedByTwoEditors = registry.read();
+registry.save({ base: openedByTwoEditors, note: 'Sample checked' });
+const stale = registry.save({ base: openedByTwoEditors, note: 'Photo added' });
+if (stale.kind !== 'conflict') throw new Error('Expected a stale write conflict');
+console.log(`registry=${stale.kind} revision=${stale.current.revision} draft_retained=true`);
+const recovery = registry.save(resolveDraft(stale, 'Sample checked; photo added'));
+if (recovery.kind !== 'saved') throw new Error('Expected the reviewed draft to save');
+console.log(`registry=${recovery.kind} revision=${recovery.row.revision}`);
