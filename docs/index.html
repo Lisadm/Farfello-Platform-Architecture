@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивное демо Farfello Platform. Проверка кандидата, активация релиза и откат одного из двух продуктов.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Farfello Platform Architecture — симулятор релиза</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>Farfello Platform</h1>
+      <p>Проведите сборку через проверки и сравните активные версии двух продуктов. Демо выполняет всё в браузере на синтетических данных.</p>
+    </div>
+    <a class="source-link" href="https://github.com/Lisadm/Farfello-Platform-Architecture">Код на GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Продукт для релиза</h2>
+      <div class="product-list" id="products"></div>
+    </section>
+    <div class="workspace">
+      <section class="panel controls" aria-labelledby="candidate-heading">
+        <h2 id="candidate-heading">Следующая сборка</h2>
+        <dl class="facts">
+          <div><dt>Приложение</dt><dd id="application"></dd></div>
+          <div><dt>Активная версия</dt><dd id="parent-release"></dd></div>
+          <div><dt>Новая версия</dt><dd id="next-release"></dd></div>
+        </dl>
+        <label for="scenario">Сценарий проверки</label>
+        <select id="scenario">
+          <option value="healthy">Все проверки пройдены</option>
+          <option value="candidate_failed">Кандидат не прошёл проверку</option>
+          <option value="post_activation_failed">Сбой после активации</option>
+        </select>
+        <div class="actions">
+          <button type="button" class="primary" id="run">Запустить релиз</button>
+          <button type="button" class="secondary" id="reset">Сбросить демо</button>
+        </div>
+      </section>
+      <section class="panel journal" aria-labelledby="journal-heading">
+        <h2 id="journal-heading">Журнал последнего релиза</h2>
+        <p id="result" class="result" role="status">Выберите сценарий и запустите релиз.</p>
+        <ol id="stages" class="stages" hidden></ol>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="notice">Включите JavaScript, чтобы запустить демо.</p></noscript>
+</body>
+</html>
