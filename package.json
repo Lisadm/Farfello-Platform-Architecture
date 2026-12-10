@@ -9,7 +9,11 @@
   "scripts": {
     "test": "node --test tests/profile-isolation.test.ts tests/safety-gate.test.ts tests/state-machine.test.ts tests/release-lifecycle.test.ts tests/verification-cache.test.ts tests/registry-drafts.test.ts",
     "demo": "node src/demo.ts",
-    "check": "npm test && npm run demo"
+    "typecheck": "tsc --project tsconfig.json",
+    "check": "npm run typecheck && npm test && npm run demo"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
   }
 }
-

@@ -74,11 +74,11 @@ Farfello Platform объединяет общие продуктовые и AI-�
 
 ## Запуск
 
-Требуется Node.js 22.18 или новее. Зависимости не нужны.
+Требуется Node.js 22.18 или новее. Установите зависимости разработки и запустите строгую проверку типов, тесты и демо одной командой.
 
 ```bash
-npm test
-npm run demo
+npm ci
+npm run check
 ```
 
 В конце демо видно: `registry=conflict revision=2 draft_retained=true`, затем `registry=saved revision=3` после ручного выбора текста.
