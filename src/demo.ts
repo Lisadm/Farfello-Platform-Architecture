@@ -5,9 +5,11 @@ import { DemoRegistry, resolveDraft } from './registry-drafts.ts';
 import { GuardedReleaseController } from './release-lifecycle.ts';
 import { claimJob, completeJob, createJob } from './state-machine.ts';
 
-const profilePlan = buildArtifactPlan('operations');
-console.log(`profile=${profilePlan.profile.id} selection=${profilePlan.selectionMode}`);
-console.log(`included=${profilePlan.includedRuntime} excluded=${profilePlan.excludedRuntime}`);
+for (const profileId of ['operations', 'support'] as const) {
+  const plan = buildArtifactPlan(profileId);
+  console.log(`profile=${plan.profile.id} application=${plan.applicationRoot} shared=${plan.sharedPackage}`);
+  console.log(`included=${plan.includedRuntime} excluded=${plan.excludedRuntime}`);
+}
 
 const primary: ClassificationDecision = {
   action: 'collect_more_data',

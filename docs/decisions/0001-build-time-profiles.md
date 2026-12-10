@@ -1,17 +1,16 @@
-# ADR 0001: Select product profiles at build time
+# ADR 0001 — Build each product from its own application
 
 ## Decision
 
-One neutral application host builds one product profile at a time. The selected profile is represented by a static generated import. Requests, cookies, URLs, browser storage and runtime environment values cannot change the profile.
+Each product has its own Next.js application and build entry point in the monorepo. The application owns its product profile and runtime. Both applications import the shared mail contracts and validation rules.
 
 ## Why
 
-Runtime switching turns isolation into a branch inside one process. Build-time selection makes the boundary inspectable: each artifact has one runtime, one capability map and one release identity.
+Each build has one runtime, one capability map and one release identity. The application path identifies the product at build time.
 
 ## Consequences
 
-- shared UI and contracts remain profile-neutral;
-- persistence, credentials and adapters remain inside the selected runtime;
-- CI builds every profile and checks that bundles do not contain the other runtime;
-- products can be released and rolled back independently.
+- Each application owns its domain code, workers, persistence and credentials.
+- Each product has its own build, verification and rollback targets.
+- The public demo lists the inputs of each build with synthetic paths.
 

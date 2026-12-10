@@ -3,14 +3,17 @@ import test from 'node:test';
 
 import { assertProfileContract, bindProfileAtBuildTime, buildArtifactPlan } from '../src/profiles.ts';
 
-test('each build includes exactly one product runtime', () => {
+test('each application owns its runtime and consumes the shared contracts', () => {
   const operations = buildArtifactPlan('operations');
   const support = buildArtifactPlan('support');
 
   assert.equal(operations.selectionMode, 'build-time-only');
-  assert.notEqual(operations.includedRuntime, operations.excludedRuntime);
-  assert.notEqual(support.includedRuntime, support.excludedRuntime);
-  assert.notEqual(operations.includedRuntime, support.includedRuntime);
+  assert.notEqual(operations.applicationRoot, support.applicationRoot);
+  assert.equal(operations.includedRuntime, `${operations.applicationRoot}/runtime`);
+  assert.equal(support.includedRuntime, `${support.applicationRoot}/runtime`);
+  assert.equal(operations.excludedRuntime, support.includedRuntime);
+  assert.equal(support.excludedRuntime, operations.includedRuntime);
+  assert.equal(operations.sharedPackage, support.sharedPackage);
 });
 
 test('profiles expose capabilities but no technical settings', () => {

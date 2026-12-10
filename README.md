@@ -18,8 +18,8 @@ Farfello Platform объединяет общие продуктовые и AI-�
 
 ## Что демонстрирует showcase
 
-- build-time product profiles вместо runtime-переключения;
-- общий слой mail-контрактов и profile-neutral host;
+- отдельные точки сборки для двух приложений Next.js;
+- общий пакет почтовых контрактов и правил проверки;
 - safety gate для двух AI-классификаторов;
 - durable job state machine с lease, retry и terminal failure;
 - immutable profile-scoped releases с candidate health и rollback;
@@ -29,28 +29,20 @@ Farfello Platform объединяет общие продуктовые и AI-�
 ## Архитектура
 
 ```text
-                            Shared contracts
-                                  │
-                 ┌────────────────┼────────────────┐
-                 │                │                │
-           Profile-neutral   Mail pipeline    Trace schema
-                host          + safety           + evals
-                 │                │                │
-          build-time binding      └───────┬────────┘
-                 │                        │
-        ┌────────┴────────┐       dedicated workers
-        ▼                 ▼               │
- Operations artifact  Support artifact   durable queues
-        │                 │               │
- isolated runtime    isolated runtime     ▼
-        └────────┬────────┘        guarded side effects
-                 ▼
-       independent release lifecycle
+           Shared mail contracts and validation
+                   │                    │
+                   ▼                    ▼
+          Operations app          Support app
+          Next.js build           Next.js build
+                   │                    │
+          runtime and queues      runtime and queues
+                   │                    │
+          release and rollback    release and rollback
 ```
 
 ### Изоляция профилей
 
-Один host может собирать разные продукты, но каждый artifact получает ровно один статический профиль. Профиль содержит только capabilities, navigation и product metadata. Базы, credentials, queues и adapters остаются внутри runtime выбранного продукта.
+У каждого продукта своё приложение Next.js и свой статический профиль. Профиль задаёт функции и навигацию. Каждое приложение владеет своим доменным кодом, базой данных, очередями и адаптерами. Демо выводит план обеих сборок на условных путях.
 
 ### AI safety
 
@@ -97,7 +89,7 @@ npm run demo
 
 ## Документация решений
 
-- [Build-time profiles](docs/decisions/0001-build-time-profiles.md)
+- [Separate application builds](docs/decisions/0001-build-time-profiles.md)
 - [Safety-first classification](docs/decisions/0002-safety-first-classification.md)
 - [Immutable releases](docs/decisions/0003-immutable-releases.md)
 
@@ -115,7 +107,7 @@ Machine-readable contracts находятся в [`architecture/`](architecture/
 
 ## Production case study
 
-Полная приватная система дополнительно включает Next.js host, TypeScript/Python classifier parity, PostgreSQL/Prisma persistence, trace access policy, worker readiness, backup gates и независимо разворачиваемые product profiles.
+В приватной системе работают два приложения Next.js, классификаторы на TypeScript и Python, базы PostgreSQL с Prisma и отдельные проверки готовности к релизу.
 
 Подробности: [портфолио AI-разработчика](https://dim-2id.vercel.app/#work).
 

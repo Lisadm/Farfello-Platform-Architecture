@@ -10,7 +10,7 @@
   ],
   "artifactModel": {
     "oneCodebase": true,
-    "oneNeutralHost": true,
+    "oneNeutralHost": false,
     "independentArtifacts": true,
     "independentDatabases": true,
     "independentReleaseLifecycles": true

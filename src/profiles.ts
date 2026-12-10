@@ -54,8 +54,10 @@ export function buildArtifactPlan(profileId: ProfileId) {
   const otherProfile: ProfileId = profileId === 'operations' ? 'support' : 'operations';
   return Object.freeze({
     profile: bindProfileAtBuildTime(profileId),
-    includedRuntime: `runtimes/${profileId}`,
-    excludedRuntime: `runtimes/${otherProfile}`,
+    applicationRoot: `apps/${profileId}-web`,
+    sharedPackage: 'packages/mail-contracts',
+    includedRuntime: `apps/${profileId}-web/runtime`,
+    excludedRuntime: `apps/${otherProfile}-web/runtime`,
     selectionMode: 'build-time-only' as const,
   });
 }
