@@ -10,14 +10,14 @@ export interface ApplicationProfile {
 }
 
 const PROFILES: Readonly<Record<ProfileId, ApplicationProfile>> = Object.freeze({
-  operations: Object.freeze({
+  operations: Object.freeze<ApplicationProfile>({
     id: 'operations',
     displayName: 'Operations Workspace',
     capabilities: Object.freeze(['registry', 'analytics', 'messenger', 'mail']),
     defaultCapability: 'registry',
     navigation: Object.freeze(['registry', 'analytics', 'messenger', 'mail']),
   }),
-  support: Object.freeze({
+  support: Object.freeze<ApplicationProfile>({
     id: 'support',
     displayName: 'Support Workspace',
     capabilities: Object.freeze(['mail']),
